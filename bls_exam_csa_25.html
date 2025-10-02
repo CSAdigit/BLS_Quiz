@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSA First Aid — Basic Life Support Exam (25 Questions)</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --text:#0b1220;
+    --muted:#475569;
+    --card:#ffffff;
+    --border:#e2e8f0;
+    --brand:#16a34a; /* CSA green */
+    --brand-dark:#15803d;
+    --brand-soft:#dcfce7;
+    --good:#16a34a;
+    --bad:#ef4444;
+    --warn:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Noto Sans",sans-serif;line-height:1.55}
+  .wrap{max-width:980px;margin:24px auto;padding:16px}
+  .brandbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .logo{
+    width:44px;height:44px;border-radius:12px;
+    display:grid;place-items:center;font-weight:900;letter-spacing:.5px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+    color:#fff; box-shadow:0 6px 18px rgba(22,163,74,.25);
+  }
+  .brandtext b{display:block;font-size:1.05rem}
+  .brandtext span{display:block;color:var(--muted);font-size:.9rem;margin-top:-2px}
+  .card{
+    background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;
+    box-shadow:0 8px 24px rgba(2,6,23,.06);
+  }
+  h1{font-size:clamp(1.25rem,2.3vw,1.6rem);margin:.25rem 0 .5rem}
+  .desc{color:var(--muted);font-size:.95rem;margin:0 0 10px}
+  .cta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 18px}
+  button{all:unset;cursor:pointer;padding:10px 14px;border-radius:12px;font-weight:700}
+  .btn{background:linear-gradient(180deg,var(--brand),var(--brand-dark));color:#fff}
+  .btn.secondary{background:#f1f5f9;color:#0b1220}
+  .btn.warn{background:linear-gradient(180deg,var(--warn),#b45309);color:#fff}
+  .score{font-weight:800}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+    font-size:.82rem;background:var(--brand-soft);color:#065f46;border:1px solid #bbf7d0}
+  .k{display:inline-block;background:#f1f5f9;border:1px solid var(--border);border-radius:6px;padding:0 6px;margin:0 2px}
+  .q{border:1px solid var(--border);border-radius:14px;padding:14px 14px 10px;margin:14px 0;background:#ffffff}
+  .qid{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--brand)}
+  .qt{margin-top:6px}
+  .opts{display:grid;gap:.5rem;margin:.7rem 0 0}
+  label.opt{display:flex;gap:.6rem;align-items:flex-start;background:#f8fafc;border:1px solid var(--border);
+    border-radius:12px;padding:10px 12px;transition:transform .06s ease,border-color .2s ease;cursor:pointer}
+  label.opt:hover{transform:translateY(-1px);border-color:#cbd5e1}
+  input[type="radio"]{margin-top:4px}
+  .correct{outline:2px solid var(--good)}
+  .incorrect{outline:2px solid var(--bad)}
+  .footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
+  .credits{margin-top:14px;color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .divider{height:1px;background:var(--border);margin:16px 0}
+  .brand-footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.9rem}
+  a{color:#0f766e;text-decoration:none}
+  a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brandbar">
+      <div class="logo">CSA</div>
+      <div class="brandtext">
+        <b>CSA First Aid</b>
+        <span>Basic Life Support (BLS) — Interactive Exam</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1>Basic Life Support Exam — 25 Questions</h1>
+      <p class="desc">Answer all questions and click <strong>Submit</strong> to see your score. Options are randomized on each load. No answers are shown to learners by default.</p>
+
+      <div id="quiz"></div>
+
+      <div class="footer">
+        <div class="cta">
+          <button id="submitBtn" class="btn">Submit</button>
+          <button id="resetBtn" class="btn secondary">Reset</button>
+          <button id="reviewBtn" class="btn warn" title="Instructors only — toggles brief review mode" style="display:none">Toggle Review</button>
+        </div>
+        <div>
+          <span class="score" id="scoreText">Score: — / —</span>
+          <span class="badge">Attempts: <span id="attempts">0</span></span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="credits">
+        <span><strong>Instructor tip:</strong> Press <span class="k">R</span> after submitting to toggle review mode temporarily.</span>
+        <span>Add <span class="k">?review=1</span> to the URL to start in review mode.</span>
+        <span class="badge">CSA branded</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="brand-footer">
+      <div>© <span id="yr"></span> CSA First Aid • Laurel, MD</div>
+      <div><a href="https://csafirstaid.com" target="_blank" rel="noopener">csafirstaid.com</a> • Tel: 443-354-4475</div>
+    </div>
+  </div>
+
+<script>
+// Year stamp
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ====== CSA BLS MCQs (25) ======
+const RAW_QUESTIONS = [
+  { q: "What is the correct rate for chest compressions during high-quality CPR for an adult?",
+    opts: ["60–80/min","80–100/min","100–120/min","At least 140/min"], a: 2 },
+  { q: "When using a bag-mask device, how often should breaths be delivered to an adult in respiratory arrest with a pulse?",
+    opts: ["1 breath every 2 seconds","1 breath every 3–4 seconds","1 breath every 5–6 seconds","2 breaths every 10 seconds"], a: 2 },
+  { q: "Which action reduces the risk of gastric inflation during rescue breaths?",
+    opts: ["Giving breaths as quickly as possible","Delivering breaths until the chest rises","Blowing forcefully with each ventilation","Tilting the head only halfway back"], a: 1 },
+  { q: "What is the correct hand placement for adult chest compressions?",
+    opts: ["One hand on the upper abdomen","Heel of one hand on the center of the chest, other on top","Thumbs on the lower half of the sternum","Two fingers on the lower half of the sternum"], a: 1 },
+  { q: "Which action is considered part of high-performance team dynamics?",
+    opts: ["Ignoring mistakes to maintain flow","Frequent interruptions to correct others","Clear communication and closed-loop feedback","Allowing one rescuer to take over all roles"], a: 2 },
+  { q: "What is the preferred method of chest compressions for a 2-rescuer infant CPR?",
+    opts: ["Two-finger compressions","One-hand compressions","Heel of one hand with support","Two-thumb encircling hands technique"], a: 3 },
+  { q: "A 4-year-old child has no pulse and is not breathing. What compression-to-breath ratio should 2 rescuers use?",
+    opts: ["15:2","30:2","20:2","10:1"], a: 0 },
+  { q: "What is the first step after verifying unresponsiveness and absence of breathing in an adult victim?",
+    opts: ["Check pulse for 30 seconds","Call emergency response and get an AED","Begin rescue breaths immediately","Place the victim in recovery position"], a: 1 },
+  { q: "Which of the following is a sign of effective chest compressions?",
+    opts: ["Shallow chest rise","Chest recoil after each compression","Compression rate below 80/min","Hands placed on the abdomen"], a: 1 },
+  { q: "What is the recommended depth of chest compressions for an infant?",
+    opts: ["1 inch (2.5 cm)","1.5 inches (4 cm)","2 inches (5 cm)","2.5 inches (6 cm)"], a: 1 },
+  { q: "When giving breaths with a pocket mask, what should rescuers ensure?",
+    opts: ["Seal with one hand only","Deliver breaths over 2 seconds each","Observe visible chest rise","Deliver breaths as fast as possible"], a: 2 },
+  { q: "Which is the most common initial rhythm in sudden cardiac arrest?",
+    opts: ["Ventricular fibrillation","Normal sinus rhythm","Atrial fibrillation","Sinus bradycardia"], a: 0 },
+  { q: "What is the compression-to-ventilation ratio for 1-rescuer adult CPR?",
+    opts: ["15:2","20:2","30:2","10:1"], a: 2 },
+  { q: "Which of the following should be avoided when performing chest compressions?",
+    opts: ["Allowing complete chest recoil","Minimizing interruptions","Leaning on the chest between compressions","Compressing at 100–120/min"], a: 2 },
+  { q: "During resuscitation, how do team members practice closed-loop communication?",
+    opts: ["Nodding silently to acknowledge orders","Repeating back the order aloud","Writing down each instruction","Waiting for advanced help before acting"], a: 1 },
+  { q: "When performing CPR on an unresponsive person known to be choking, what modification should you make?",
+    opts: ["Skip rescue breaths entirely","Perform a jaw-thrust instead of head tilt–chin lift","Look for and remove visible objects each time you open the airway before giving breaths","Check the pulse after every 5 compressions"], a: 2 },
+  { q: "How long should you check for a pulse in an unresponsive adult?",
+    opts: ["At least 20 seconds","No more than 10 seconds","Exactly 15 seconds","Until you are certain"], a: 1 },
+  { q: "What is the recommended chest compression depth for an adult during high-quality CPR?",
+    opts: ["At least 1 inch (2.5 cm)","At least 2 inches (5 cm) and not more than 2.4 inches (6 cm)","About 3 inches (7.5 cm)","No more than 1.5 inches (4 cm)"], a: 1 },
+  { q: "During adult cardiac arrest with an advanced airway in place, how should breaths be delivered?",
+    opts: ["One breath every 3 seconds with pauses in compressions","One breath every 6 seconds with continuous compressions","Two breaths every 6 seconds with pauses","One breath every 10 seconds with pauses"], a: 1 },
+  { q: "An infant has a pulse below 60/min with signs of poor perfusion despite adequate oxygenation and ventilation. What should you do?",
+    opts: ["Continue ventilations only","Begin chest compressions","Apply AED pads and wait","Give abdominal thrusts"], a: 1 },
+  { q: "You find a transdermal medication patch at the intended AED pad site. What should you do?",
+    opts: ["Place the pad over the patch","Move the pad to the abdomen","Remove the patch and wipe the area before applying the pad","Do not use the AED"], a: 2 },
+  { q: "For an infant when AED pads might touch if placed anterolaterally, how should you place them?",
+    opts: ["Both pads on the front chest","Anteroposterior (one on the chest, one on the back)","Both pads on the back","Do not use an AED on infants"], a: 1 },
+  { q: "What is the goal for minimizing interruptions in chest compressions?",
+    opts: ["Keep interruptions under 10 seconds","Interruptions are acceptable if rescuers are tired","Pause at least 20 seconds to ventilate","Stop compressions during rhythm analysis for 30 seconds"], a: 0 },
+  { q: "Which finding most strongly suggests return of spontaneous circulation (ROSC) during CPR?",
+    opts: ["Persistent cyanosis","Abrupt increase in end-tidal CO₂","No chest rise with ventilation","Compression depth decreases"], a: 1 },
+  { q: "In an opioid-associated emergency, the victim is unresponsive, not breathing normally, but has a pulse. What is the best next action?",
+    opts: ["Begin chest compressions immediately","Provide rescue breaths and administer naloxone when available","Place in recovery position only","Wait for EMS before intervening"], a: 1 }
+];
+
+// Shuffle helper
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+// Build quiz with randomized options per question
+const quizEl = document.getElementById('quiz');
+let QUESTIONS = RAW_QUESTIONS.map((q,i)=>{
+  const idxs = q.opts.map((_,k)=>k);
+  const shuf = shuffle(idxs.slice());
+  const newOpts = shuf.map(k=>q.opts[k]);
+  const newA = shuf.indexOf(q.a);
+  return {...q, opts:newOpts, a:newA, id:i+1};
+});
+
+function render(){
+  quizEl.innerHTML = "";
+  QUESTIONS.forEach((q,qi)=>{
+    const block=document.createElement('div');
+    block.className="q";
+    block.dataset.qi = qi;
+    block.innerHTML = `
+      <div class="qid">Q${q.id} <span class="badge">Select one answer</span></div>
+      <div class="qt">${q.q}</div>
+      <div class="opts">
+        ${q.opts.map((opt,oi)=>`
+          <label class="opt">
+            <input type="radio" name="q${qi}" value="${oi}" />
+            <span>${String.fromCharCode(65+oi)}. ${opt}</span>
+          </label>
+        `).join("")}
+      </div>
+    `;
+    quizEl.appendChild(block);
+  });
+}
+render();
+
+// State/controls
+let attempts = 0;
+const scoreText = document.getElementById('scoreText');
+const attemptsEl = document.getElementById('attempts');
+const submitBtn = document.getElementById('submitBtn');
+const resetBtn = document.getElementById('resetBtn');
+const reviewBtn = document.getElementById('reviewBtn');
+
+// Review mode
+const params = new URLSearchParams(location.search);
+let REVIEW_MODE = params.get('review') === '1';
+if(REVIEW_MODE) reviewBtn.style.display = "inline-block";
+
+function grade(showMarks=false){
+  let correct=0,total=QUESTIONS.length;
+  document.querySelectorAll('.q').forEach((qEl,qi)=>{
+    const inputs = qEl.querySelectorAll('input[type="radio"]');
+    let chosen = -1;
+    inputs.forEach((inp,idx)=>{ if(inp.checked) chosen=idx; });
+    qEl.classList.remove('correct','incorrect');
+    if(chosen === QUESTIONS[qi].a){ correct++; if(showMarks) qEl.classList.add('correct'); }
+    else{ if(showMarks) qEl.classList.add('incorrect'); }
+  });
+  scoreText.textContent = `Score: ${correct} / ${total}`;
+}
+
+submitBtn.addEventListener('click', ()=>{
+  attempts++; attemptsEl.textContent = attempts;
+  grade(REVIEW_MODE);
+  if(!REVIEW_MODE) reviewBtn.style.display = "inline-block";
+});
+
+resetBtn.addEventListener('click', ()=>{
+  attempts = 0; attemptsEl.textContent = attempts;
+  QUESTIONS = RAW_QUESTIONS.map((q,i)=>{
+    const idxs = q.opts.map((_,k)=>k);
+    const shuf = shuffle(idxs.slice());
+    const newOpts = shuf.map(k=>q.opts[k]);
+    const newA = shuf.indexOf(q.a);
+    return {...q, opts:newOpts, a:newA, id:i+1};
+  });
+  render(); scoreText.textContent = "Score: — / —";
+  document.querySelectorAll('.q').forEach(q=>q.classList.remove('correct','incorrect'));
+});
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key.toLowerCase()==='r'){
+    REVIEW_MODE = !REVIEW_MODE;
+    grade(REVIEW_MODE);
+  }
+});
+reviewBtn.addEventListener('click', ()=>{
+  REVIEW_MODE = !REVIEW_MODE;
+  grade(REVIEW_MODE);
+});
+</script>
+</body>
+</html>

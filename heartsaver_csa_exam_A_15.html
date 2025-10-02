@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSA First Aid — Heartsaver® First Aid CPR AED Optional Exam A (15 Q)</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --text:#0b1220;
+    --muted:#475569;
+    --card:#ffffff;
+    --border:#e2e8f0;
+    --brand:#16a34a; /* CSA green */
+    --brand-dark:#15803d;
+    --brand-soft:#dcfce7;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Noto Sans",sans-serif;line-height:1.55}
+  .wrap{max-width:980px;margin:24px auto;padding:16px}
+  .brandbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .logo{
+    width:44px;height:44px;border-radius:12px;
+    display:grid;place-items:center;font-weight:900;letter-spacing:.5px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+    color:#fff; box-shadow:0 6px 18px rgba(22,163,74,.25);
+  }
+  .brandtext b{display:block;font-size:1.05rem}
+  .brandtext span{display:block;color:var(--muted);font-size:.9rem;margin-top:-2px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:0 8px 24px rgba(2,6,23,.06)}
+  h1{font-size:clamp(1.25rem,2.3vw,1.6rem);margin:.25rem 0 .5rem}
+  .desc{color:var(--muted);font-size:.95rem;margin:0 0 10px}
+  .cta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 18px}
+  button{all:unset;cursor:pointer;padding:10px 14px;border-radius:12px;font-weight:700}
+  .btn{background:linear-gradient(180deg,#16a34a,#15803d);color:#fff}
+  .btn.secondary{background:#f1f5f9;color:#0b1220}
+  .btn.warn{background:linear-gradient(180deg,#f59e0b,#b45309);color:#fff}
+  .score{font-weight:800}
+  .badge{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+    font-size:.82rem;background:var(--brand-soft);color:#065f46;border:1px solid #bbf7d0}
+  .k{display:inline-block;background:#f1f5f9;border:1px solid var(--border);border-radius:6px;padding:0 6px;margin:0 2px}
+  .q{border:1px solid var(--border);border-radius:14px;padding:14px 14px 10px;margin:14px 0;background:#ffffff}
+  .qid{display:flex;align-items:center;gap:8px;font-weight:800;color:#15803d}
+  .qt{margin-top:6px}
+  .opts{display:grid;gap:.5rem;margin:.7rem 0 0}
+  label.opt{display:flex;gap:.6rem;align-items:flex-start;background:#f8fafc;border:1px solid var(--border);
+    border-radius:12px;padding:10px 12px;transition:transform .06s ease,border-color .2s ease;cursor:pointer}
+  label.opt:hover{transform:translateY(-1px);border-color:#cbd5e1}
+  input[type="radio"]{margin-top:4px}
+  .correct{outline:2px solid #16a34a}
+  .incorrect{outline:2px solid #ef4444}
+  .footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:16px}
+  .credits{margin-top:14px;color:var(--muted);font-size:.85rem;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .divider{height:1px;background:var(--border);margin:16px 0}
+  .brand-footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.9rem}
+  a{color:#0f766e;text-decoration:none}
+  a:hover{text-decoration:underline}
+  .pill{display:inline-flex;align-items:center;gap:.35rem;padding:2px 8px;border:1px solid var(--border);border-radius:999px;background:#f8fafc;color:var(--muted)}
+  .small{font-size:.86rem}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brandbar">
+      <div class="logo">CSA</div>
+      <div class="brandtext">
+        <b>CSA First Aid</b>
+        <span>Heartsaver® First Aid CPR AED — Optional Exam A</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h1>Heartsaver® First Aid CPR AED — Optional Exam A (15 Questions)</h1>
+      <p class="desc">Answer all questions and click <strong>Submit</strong>. By default, this exam runs in <em>learner-safe</em> mode (no answers revealed). Instructors can add an answer key later.</p>
+
+      <div id="quiz"></div>
+
+      <div class="footer">
+        <div class="cta">
+          <button id="submitBtn" class="btn">Submit</button>
+          <button id="resetBtn" class="btn secondary">Reset</button>
+          <button id="downloadBtn" class="btn secondary">Download Responses (CSV)</button>
+          <button id="reviewBtn" class="btn warn" title="Instructors only — toggles brief review mode" style="display:none">Toggle Review</button>
+        </div>
+        <div>
+          <span class="score" id="scoreText">Score: — / —</span>
+          <span class="badge">Attempts: <span id="attempts">0</span></span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="credits">
+        <span class="pill small">CSA branded</span>
+        <span><strong>Instructor tip:</strong> Press <span class="k">R</span> after submitting to toggle review mode temporarily, or add <span class="k">?review=1</span> to the URL.</span>
+        <span class="small">To enable scoring, set ANSWER_KEY in the code (e.g., <code>[2,1,0,...]</code> where A=0, B=1, C=2, D=3).</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="brand-footer">
+      <div>© <span id="yr"></span> CSA First Aid • Laurel, MD</div>
+      <div><a href="https://csafirstaid.com" target="_blank" rel="noopener">csafirstaid.com</a> • Tel: 443-354-4475</div>
+    </div>
+  </div>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const RAW_QUESTIONS = [
+  { q: "1. What should you do if you're not sure what actions to take in an emergency?",
+    opts: ["Ask your employer or someone nearby whether you should phone the emergency response number",
+           "Get the first aid kit and AED",
+           "Phone 9-1-1 and ask for help",
+           "Watch the ill or injured person"] },
+  { q: "2. You are giving sets of 30 compressions and 2 breaths. Another person arrives with an AED. What should you do next?",
+    opts: ["Finish whichever set of 30 compressions and 2 breaths you’re working on",
+           "Immediately use the AED",
+           "Make sure someone has phoned the emergency response number (or 9-1-1)",
+           "Put a blanket on the person receiving CPR"] },
+  { q: "3. What should you do when you phone your emergency response number (or 9-1-1)?",
+    opts: ["Answer all the dispatcher’s questions",
+           "Quickly tell the dispatcher where the accident occurred",
+           "Tell the dispatcher to call you back",
+           "Give the dispatcher only the victim’s information"] },
+  { q: "4. How should you give breaths with a mask?",
+    opts: ["Tilt the head and lift the chin, and press the mask against the person’s face to make an airtight seal",
+           "Tilt the head, and cover the face completely with the mask",
+           "Tilt the chin, and press the mask against the person’s nose",
+           "Tilt the head back far enough to open the person’s mouth, and gently place the mask on the person’s face"] },
+  { q: "5. You are running on a track at a local school. You come across a woman who has fallen and is bleeding from a cut on her leg. Where should you apply direct pressure?",
+    opts: ["Directly on the cut, with your fingers under the bandage",
+           "On dressings over the cut",
+           "2 to 3 inches below the cut",
+           "On the side of the leg opposite the cut"] },
+  { q: "6. You are running on a track at a local school. You come across a woman who has fallen and is bleeding from a cut on her leg. Why is it important to properly remove your gloves after giving first aid?",
+    opts: ["To keep the removed gloves as compact as possible for waste disposal",
+           "So contaminants on the gloves can be analyzed later",
+           "To keep from touching or spreading the blood or other body fluids of the person you are helping",
+           "To prevent blood or other body fluids on the gloves from touching the person you are helping"] },
+  { q: "7. What are the correct rate and depth for providing compressions during high-quality adult CPR to improve survival?",
+    opts: ["Rate of 80 to 100 compressions per minute and depth of at least 2 inches",
+           "Rate of no more than 60 compressions per minute and depth of at least 1 inch",
+           "Rate of 100 to 120 compressions per minute and depth of at least 2 inches",
+           "Rate of 100 to 120 compressions per minute and depth of at least 1 inch"] },
+  { q: "8. You come across an adult lying on the ground. You tap and shout, but he is unresponsive. What should you do next?",
+    opts: ["Continue tapping and shouting until the person becomes responsive",
+           "Shout for help. Phone or have someone else phone the emergency response number (or 9-1-1) and get an AED if one is available",
+           "Check for breathing for at least 10 seconds",
+           "Slap the person on the back to see if an object is lodged in the throat"] },
+  { q: "9. How long should you rub the surfaces of your hands together during handwashing?",
+    opts: ["At least 5 seconds","At least 20 seconds","At least 1 minute","At least 5 minutes"] },
+  { q: "10. What should you do after you've finished taking care of an injured person at work?",
+    opts: ["Write a report of the incident if your company requires it",
+           "Phone 9-1-1",
+           "Post the report to the company bulletin board",
+           "Tell your coworkers about the injury"] },
+  { q: "11. You and a friend are picking berries at a local farm. You notice a man who has been stung by a bee and is having difficulty breathing. Where should the epinephrine pen be injected into this person?",
+    opts: ["At the site of the bee sting",
+           "Into the thigh, halfway between the hip and knee",
+           "Into either upper arm",
+           "Into the chest, as close to the heart as possible"] },
+  { q: "12. When performing CPR, when should you switch positions and allow someone else to take over compressions and breaths?",
+    opts: ["After each set of 30 compressions and 30 breaths",
+           "About every 2 minutes",
+           "After each set of 100 compressions and 2 breaths",
+           "Every 5 minutes"] },
+  { q: "13. You are hiking on a trail and come across an adult woman who appears to have trouble breathing and swelling of the tongue and face. What should you look for that could help you determine her possible medical condition?",
+    opts: ["Her cell phone","Her driver’s license","Her identification card","Medical information jewelry"] },
+  { q: "14. Why should you wear personal protective equipment?",
+    opts: ["To protect yourself from bloodborne diseases",
+           "To keep your facility clean",
+           "So you don’t have to wash your hands afterward",
+           "To avoid getting your own clothes dirty"] },
+  { q: "15. What actions result in the best chance of survival if someone is not breathing normally (or is only gasping) and isn't responding?",
+    opts: ["Shout for help, and stay with the victim until someone with more advanced training arrives",
+           "Perform CPR only, and leave the AED for someone with more advanced training to use",
+           "Start CPR, and use an AED if one is available",
+           "Send someone to get the AED, to minimize the number of people involved"] }
+];
+
+let ANSWER_KEY = null; // e.g., [2,?,...,?]  (A=0,B=1,C=2,D=3). Keep null for learner-safe mode.
+
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+const quizEl = document.getElementById('quiz');
+let mapCorrect = [];
+
+function render(){
+  quizEl.innerHTML = "";
+  mapCorrect = [];
+  RAW_QUESTIONS.forEach((q,qi)=>{
+    const idxs = q.opts.map((_,k)=>k);
+    shuffle(idxs);
+    const opts = idxs.map(k=>q.opts[k]);
+    let cIndex = null;
+    if(Array.isArray(ANSWER_KEY)){ const corr = ANSWER_KEY[qi]; cIndex = idxs.indexOf(corr); }
+    mapCorrect.push(cIndex);
+
+    const block=document.createElement('div');
+    block.className="q";
+    block.dataset.qi = qi;
+    block.innerHTML = `
+      <div class="qid">Q${qi+1} <span class="badge">Select one answer</span></div>
+      <div class="qt">${q.q}</div>
+      <div class="opts">
+        ${opts.map((opt,oi)=>`
+          <label class="opt">
+            <input type="radio" name="q${qi}" value="${oi}" />
+            <span>${String.fromCharCode(65+oi)}. ${opt}</span>
+          </label>
+        `).join("")}
+      </div>
+    `;
+    quizEl.appendChild(block);
+  });
+}
+render();
+
+let attempts = 0;
+const scoreText = document.getElementById('scoreText');
+const attemptsEl = document.getElementById('attempts');
+const submitBtn = document.getElementById('submitBtn');
+const resetBtn = document.getElementById('resetBtn');
+const downloadBtn = document.getElementById('downloadBtn');
+const reviewBtn = document.getElementById('reviewBtn');
+
+const params = new URLSearchParams(location.search);
+let REVIEW_MODE = params.get('review') === '1';
+if(REVIEW_MODE) reviewBtn.style.display = "inline-block";
+
+function grade(showMarks=false){
+  if(!Array.isArray(ANSWER_KEY)){
+    scoreText.textContent = "Score: — / 15";
+    return;
+  }
+  let correct=0,total=RAW_QUESTIONS.length;
+  document.querySelectorAll('.q').forEach((qEl,qi)=>{
+    const inputs = qEl.querySelectorAll('input[type="radio"]');
+    let chosen = -1;
+    inputs.forEach((inp,idx)=>{ if(inp.checked) chosen=idx; });
+    qEl.classList.remove('correct','incorrect');
+    if(chosen === mapCorrect[qi]){ correct++; if(showMarks) qEl.classList.add('correct'); }
+    else{ if(showMarks) qEl.classList.add('incorrect'); }
+  });
+  scoreText.textContent = `Score: ${correct} / ${total}`;
+}
+
+submitBtn.addEventListener('click', ()=>{
+  attempts++; attemptsEl.textContent = attempts;
+  grade(REVIEW_MODE && Array.isArray(ANSWER_KEY));
+  if(REVIEW_MODE) reviewBtn.style.display = "inline-block";
+});
+
+resetBtn.addEventListener('click', ()=>{
+  attempts = 0; attemptsEl.textContent = attempts;
+  render(); scoreText.textContent = "Score: — / 15";
+  document.querySelectorAll('.q').forEach(q=>q.classList.remove('correct','incorrect'));
+});
+
+downloadBtn.addEventListener('click', ()=>{
+  const rows = [["Question","Choice","Text"]];
+  document.querySelectorAll('.q').forEach((qEl,qi)=>{
+    const inputs = qEl.querySelectorAll('input[type="radio"]');
+    let chosen = -1;
+    inputs.forEach((inp,idx)=>{ if(inp.checked) chosen=idx; });
+    let choice = chosen>=0 ? String.fromCharCode(65+chosen) : "";
+    let text = "";
+    if(chosen>=0){
+      const label = inputs[chosen].closest('label').querySelector('span').textContent;
+      text = label.replace(/^[A-D]\.\s*/, "");
+    }
+    rows.push([`Q${qi+1}`, choice, text]);
+  });
+  const csv = rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = "CSA_Heartsaver_ExamA_responses.csv"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(url), 5000);
+});
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key.toLowerCase()==='r'){
+    REVIEW_MODE = !REVIEW_MODE;
+    if(REVIEW_MODE) reviewBtn.style.display = "inline-block";
+    grade(REVIEW_MODE && Array.isArray(ANSWER_KEY));
+  }
+});
+reviewBtn.addEventListener('click', ()=>{
+  REVIEW_MODE = !REVIEW_MODE;
+  grade(REVIEW_MODE && Array.isArray(ANSWER_KEY));
+});
+</script>
+</body>
+</html>
